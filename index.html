@@ -8,15 +8,16 @@
     <title>ระบบกล่องสุ่มและตรวจคะแนน ท23102</title>
 </head>
 <body>
-   <iframe style="width: 100%; height: 100vh;" scrolling="yes" allow="camera" src="https://script.google.com/macros/s/AKfycbyv_3cRbWs7ZjrvKQKyrF6z9pGyyLZsSIV5gABU8SaSaqdHPjk7dmAI2zOitWklh6_Evg/exec"></iframe>
+   <div id="frame-container"></div>
    <script>
      (function () {
+       let gasUrl = "https://script.google.com/macros/s/AKfycbyv_3cRbWs7ZjrvKQKyrF6z9pGyyLZsSIV5gABU8SaSaqdHPjk7dmAI2zOitwKlh6_Evg/exec";
        const params = window.location.search;
-       if (!params) return;
-       const iframe = document.querySelector('iframe');
-       if (iframe && iframe.src) {
-         iframe.src += (iframe.src.includes('?') ? '&' : '?') + params.substring(1);
+       if (params) {
+         gasUrl += (gasUrl.includes('?') ? '&' : '?') + params.substring(1);
        }
+       document.getElementById('frame-container').innerHTML =
+         '<iframe style="width: 100%; height: 100vh; border: none;" scrolling="yes" allow="camera" src="' + gasUrl + '"></iframe>';
      })();
    </script>
 </body>
